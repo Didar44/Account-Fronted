@@ -109,7 +109,6 @@ export default function App() {
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
 
   const [filterCategory, setFilterCategory] = useState("");
-  const [apiSum, setApiSum] = useState<number | null>(null);
 
   const [statStartDate, setStatStartDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [statEndDate, setStatEndDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -210,10 +209,7 @@ export default function App() {
     setTransactions(data);
   }
 
-  async function loadSum() {
-    const data = await request<number>("/account/sum");
-    setApiSum(data);
-  }
+  
 
   async function loadCategories(nextType = type) {
     try {
@@ -244,7 +240,7 @@ export default function App() {
     try {
       await loadAccounts();
       await loadTransactions();
-      await loadSum();
+      
       await loadCategories();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Ошибка загрузки данных");
@@ -268,7 +264,6 @@ export default function App() {
       setInitialBalance(0);
 
       await loadAccounts();
-      await loadSum();
 
       setMessage("Счёт создан");
     } catch (error) {
@@ -302,7 +297,6 @@ export default function App() {
 
       await loadAccounts();
       await loadTransactions();
-      await loadSum();
       await loadCategories(type);
 
       setMessage("Транзакция добавлена");
